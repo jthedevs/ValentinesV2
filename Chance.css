@@ -1,0 +1,88 @@
+/* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Background video */
+.bg-video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-1;
+}
+
+/* Center content */
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+/* Title */
+h1{
+    font-size:clamp(28px,5vw,50px);
+    margin-bottom:20px;
+    text-shadow:0 0 10px rgba(0,0,0,0.6);
+}
+
+/* Image */
+img{
+    width:90%;
+    max-width:320px;
+    border-radius:20px;
+    margin:20px 0;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* General button style */
+button{
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* YES button (first button) */
+a:first-of-type button{
+    padding:15px 35px;
+    font-size:20px;
+    background:#ff4d6d;
+    color:white;
+    margin-top:10px;
+}
+
+a:first-of-type button:hover{
+    transform:scale(1.1);
+    background:#ff1e4d;
+}
+
+/* NO button (second link) */
+a:last-of-type{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+}
+
+/* Smaller NO button */
+a:last-of-type button{
+    padding:8px 18px;
+    font-size:14px;
+    background:white;
+    color:#333;
+}
+
+a:last-of-type button:hover{
+    transform:scale(1.1);
+    background:#ddd;
+}

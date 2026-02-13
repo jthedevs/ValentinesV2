@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>valentine</title>
+    <link rel="stylesheet" href="another.css">
+</head>
+
+
+
+<body>
+    <h1 id="mainText">TIGNAN NATIN NGAYON KUNG MAKAKA AYAW KAPAA😏</h1>
+
+
+    <div id="mediaContainer">
+    <img src="asset/image5.jpg" id="mainImage">
+    </div>
+
+    
+
+
+    <a href="Yes.html" class="yes">
+        <button>Iniisahan mo nanaman ako haaaa</button>
+    </a>
+
+    <a href="No.html">
+    <button id="runBtn">AYOKOOOOO!</button>
+    </a>
+
+    <video autoplay muted loop playsinline class="bg-video">
+    <source src="asset/bgvideo.mp4" type="video/mp4">
+    </video>
+
+
+   <script>
+const button = document.getElementById("runBtn");
+const link = button.parentElement;
+const container = document.getElementById("mediaContainer");
+const text = document.getElementById("mainText");
+
+// Only ONE video
+const videoSource = "asset/reaction.mp4";
+
+// Random texts
+const texts = [
+    "DI KA PA RIN MAKAKA NO 😏",
+    "HAHAHA HINDI KA MAKATAKAS",
+    "AYAW MO TALAGA? 🤨",
+    "SIGE NGA CLICK MO 😌",
+    "WALA KA NG TAKAS 😭",
+    "MAG YES KANA KASIIII HAHAHAHAHAHAHA"
+];
+
+let lastTextIndex = -1;
+
+function moveButton(e) {
+    e.preventDefault();
+
+    // MOVE BUTTON
+    const maxX = window.innerWidth - button.offsetWidth;
+    const maxY = window.innerHeight - button.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    button.style.left = randomX + "px";
+    button.style.top = randomY + "px";
+
+    // CHANGE TEXT (no repeat)
+    let randomText;
+    do {
+        randomText = Math.floor(Math.random() * texts.length);
+    } while (randomText === lastTextIndex);
+
+    text.textContent = texts[randomText];
+    lastTextIndex = randomText;
+
+    // Replace image with ONE video
+    container.innerHTML = `
+        <video id="tempVideo" autoplay playsinline width="320">
+            <source src="${videoSource}" type="video/mp4">
+        </video>
+    `;
+
+    const video = document.getElementById("tempVideo");
+
+    // After video ends → restore image
+    video.onended = function() {
+        container.innerHTML = `
+            <img src="asset/image5.jpg" id="mainImage">
+        `;
+    };
+}
+
+// Desktop
+button.addEventListener("mouseenter", moveButton);
+
+// Mobile
+button.addEventListener("touchstart", moveButton);
+
+// Prevent navigation
+link.addEventListener("click", function(e){
+    e.preventDefault();
+});
+</script>
+
+
+
+
+
+</body>
+</html>
